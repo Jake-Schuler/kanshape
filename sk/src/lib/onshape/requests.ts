@@ -186,9 +186,10 @@ export async function onshapeApiRequest<T>(
 
         // caching here happens on the server
 
-        if(path.startsWith("/api/")) {
+        if(path.startsWith("/api")) {
             path = path.slice(4); // remove /api prefix if present, since the backend assumes it
         }
+        if(path.startsWith("/")) path = path.slice(1); // remove leading slash if present
 
         if(!client.authStore.token) {
             console.error("Can't make unauthenticated Onshape API call");

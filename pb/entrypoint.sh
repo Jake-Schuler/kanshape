@@ -6,7 +6,7 @@ set -e # exit on any non-zero status (error)
 # And then proceeds to execute the main "command" for this container.
 DIR=$(dirname $0)
 cd $DIR
-PB_VERSION=${PB_VERSION:-"0.38.2"}
+PB_VERSION=${PB_VERSION:-"0.41.1"}
 PB_ARCH=${PB_ARCH:-"linux_amd64"}
 CMD=$@
 
@@ -14,7 +14,7 @@ CMD=${CMD:-"./pocketbase serve --dev --http 0.0.0.0:8090 --publicDir ../sk/build
 if [ ! -x "pocketbase" ] || [ "`./pocketbase --version`" != "pocketbase version $PB_VERSION" ]; then
   echo "Fetching Pocketbase version: $PB_VERSION, architecture: $PB_ARCH"
 
-  url="https://github.com/pocketbase/pocketbase/releases/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_${PB_ARCH}.zip"
+  url="https://ganigeorgiev.com/meta/pocketbase/pocketbase/download/v${PB_VERSION}/pocketbase_${PB_VERSION}_${PB_ARCH}.zip"
   wget -q "$url" -O /tmp/pb.zip
   unzip -o /tmp/pb.zip pocketbase
 fi

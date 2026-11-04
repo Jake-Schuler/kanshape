@@ -277,7 +277,23 @@
         }
     });
     setUploadContext(uploadContext);
+    
+
+    // on ctrl + enter, create the card or if the user has the
+    // title input focused, allow enter to create the card
+    function handleKeyDown(event: KeyboardEvent) {
+        if(event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+            event.preventDefault();
+            create();
+            
+        } else if(event.key === "Enter" && event.target instanceof Element && event.target.classList.contains("title")) {
+            event.preventDefault();
+            create();
+        }
+    }
 </script>
+
+<svelte:window on:keydown={handleKeyDown} />
 
 <div class={["content", contentClass]}>
     {@render header?.()}
